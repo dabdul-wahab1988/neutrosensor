@@ -1,0 +1,5 @@
+metric,value
+mae,2.349551190090575
+near_threshold_mae,2.440100097725713
+hit_rate,0.7391304347825766
+false_alarm_rate,0.027027027027026296

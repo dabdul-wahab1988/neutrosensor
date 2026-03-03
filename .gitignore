@@ -1,0 +1,24 @@
+.blueprint/
+.github/
+.pytest_cache/
+logs/
+reports/
+specs/
+BLUEPRINT-Universal-1_1.md
+concept.docx
+DECISIONS.md
+LITERATURE.bib
+LiteratureNotes.docx
+outline.docx
+preregistration.json
+proposal.normalized.json
+RELEASE_VERSION.txt
+REPRODUCIBILITY.md
+tasks.seed.yaml
+
+# Keep repo code-focused
+data/
+outputs/
+*.pyc
+__pycache__/
+codex-x86_64-pc-windows-msvc.exe

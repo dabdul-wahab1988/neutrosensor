@@ -1,0 +1,15 @@
+objective_id,acceptance_id,feature_id,implementation_path,test_id,source_doi,agent_id
+OBJ-01,ACC-01,FN.001,src/neutrosense_npls/data.py:align_blocks,TEST-ACC-01,10.1016/j.inffus.2020.07.004,R4
+OBJ-01,ACC-01,FN.002,src/neutrosense_npls/splits.py:generate_blocked_splits,TEST-ACC-01,10.1016/j.inffus.2020.07.004,R4
+OBJ-02,ACC-02,FN.003,src/neutrosense_npls/quality.py:compute_tif_from_qc,TEST-ACC-02,10.1002/cem.3364,R4
+OBJ-02,ACC-02,FN.004,src/neutrosense_npls/quality.py:build_sample_weights,TEST-ACC-02,10.1002/cem.3364,R4
+OBJ-03,ACC-03,FN.005,src/neutrosense_npls/models.py:NPLSRegressor.fit,TEST-ACC-03,10.1016/j.aca.2021.338823,R4
+OBJ-04,ACC-04,FN.006,src/neutrosense_npls/models.py:PNPLSRegressor.fit,TEST-ACC-04,10.1021/acs.iecr.8b04075,R4
+OBJ-05,ACC-05,FN.007,src/neutrosense_npls/drift.py:DriftMonitor.update,TEST-ACC-05,10.1016/j.jprocont.2023.01.012,R4
+OBJ-06,ACC-06,FN.008,src/neutrosense_npls/evaluation.py:near_threshold_mae,TEST-ACC-06,10.1002/env.2864,R5
+OBJ-06,ACC-06,FN.009,src/neutrosense_npls/evaluation.py:reliability_adjusted_mae,TEST-ACC-06,10.1002/env.2864,R5
+OBJ-07,ACC-07,FN.005,src/neutrosense_npls/models.py:vip_scores,TEST-ACC-07,10.1016/j.chemolab.2018.07.005,R3
+OBJ-08,ACC-08,FN.008,src/neutrosense_npls/evaluation.py:exceedance_metrics,TEST-ACC-08,10.1111/1365-2664.12936,R5
+OBJ-09,ACC-09,PIPELINE.ART.001,src/neutrosense_npls/artifacts.py:generate_manuscript_artifacts,TEST-ACC-09,10.1038/s41598-025-14214-6,R6
+OBJ-10,ACC-10,PIPELINE.CLI.001,src/neutrosense_npls/cli.py:main,TEST-ACC-10,https://packaging.python.org/,R6
+OBJ-10,ACC-10,FN.010,src/neutrosense_npls/logging_utils.py:log_run_event,TEST-ACC-10,10.1016/j.envsoft.2022.105552,R7

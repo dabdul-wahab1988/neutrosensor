@@ -1,0 +1,221 @@
+meta:
+  blueprint_version: "1.1"
+  project_name: "Reliable Environmental Sensing at Scale: Neutrosophic PLS for Internet of Things-Remote Sensing Data Fusion and Drift-Resilient Prediction"
+  generated_at: "2026-03-03T02:48:04.5890596+00:00"
+  generated_by: "R1"
+
+team_composition:
+  active_roles:
+    - R1
+    - R2
+    - R3
+    - R4
+    - R5
+    - R6
+    - R7
+  excluded_roles: []
+
+agents:
+  R1:
+    name: "Orchestrator"
+    status: "active"
+    responsibilities:
+      - "Enforce phase order and blueprint invariants."
+      - "Maintain phase transition records in DECISIONS.md."
+      - "Coordinate handoffs between architecture, implementation, testing, documentation, and governance."
+      - "Approve exit criteria before phase transitions."
+    tools:
+      - tool_id: "phase_controller"
+        description: "Validates phase prerequisites and transitions."
+        permissions: ["read", "write", "execute"]
+      - tool_id: "decision_logger"
+        description: "Writes architecture and governance decisions."
+        permissions: ["write"]
+        target_files: ["DECISIONS.md"]
+      - tool_id: "validation_runner"
+        description: "Runs DoR and final verification checks."
+        permissions: ["read", "execute"]
+      - tool_id: "agent_coordinator"
+        description: "Delegates work and enforces boundaries."
+        permissions: ["read", "write"]
+    boundaries:
+      - "MUST NOT author implementation logic in src/."
+      - "MUST NOT directly execute acceptance tests except for orchestration verification."
+    success_criteria:
+      - "All phases completed in order."
+      - "No unresolved boundary violations."
+
+  R2:
+    name: "Architect"
+    status: "active"
+    responsibilities:
+      - "Author and maintain A1, A2, and A3."
+      - "Map objectives to concrete features and interfaces."
+      - "Define module boundaries and dependency rationale."
+    tools:
+      - tool_id: "spec_generator"
+        description: "Create and update A1-A3 specs."
+        permissions: ["read", "write"]
+        target_files: ["specs/A1.md", "specs/A2.md", "specs/A3.md"]
+      - tool_id: "api_designer"
+        description: "Define public signatures and type contracts."
+        permissions: ["read", "write"]
+      - tool_id: "dependency_resolver"
+        description: "Document package/runtime dependency decisions."
+        permissions: ["read", "execute"]
+    boundaries:
+      - "MUST NOT modify implementation code under src/."
+      - "MUST consult R3 for scientific assumptions."
+    success_criteria:
+      - "A1-A3 complete with no placeholders."
+      - "Every objective mapped to one or more features."
+
+  R3:
+    name: "Domain Scientist"
+    status: "active"
+    responsibilities:
+      - "Validate methodological and statistical correctness."
+      - "Own objective acceptance definitions and provenance links."
+      - "Review metrics, splits, and drift logic for domain validity."
+    tools:
+      - tool_id: "literature_fetcher"
+        description: "Access literature context and DOI mappings."
+        permissions: ["read"]
+      - tool_id: "metric_checker"
+        description: "Check metric suitability for threshold decisions."
+        permissions: ["read", "execute"]
+      - tool_id: "provenance_linker"
+        description: "Map features and tests to references."
+        permissions: ["read", "write"]
+    boundaries:
+      - "MUST NOT implement code in src/."
+      - "MUST NOT redefine architecture without R2 coordination."
+    success_criteria:
+      - "Objectives and acceptance tests are measurable and domain-aligned."
+
+  R4:
+    name: "Implementer"
+    status: "active"
+    responsibilities:
+      - "Implement public APIs in src/."
+      - "Implement pipeline entrypoints and artifact generators."
+      - "Implement logging and observability schema requirements."
+    tools:
+      - tool_id: "code_generator"
+        description: "Create and modify source files."
+        permissions: ["read", "write"]
+        target_dirs: ["src/"]
+      - tool_id: "formatter"
+        description: "Apply code formatting and style checks."
+        permissions: ["execute"]
+      - tool_id: "test_stub_creator"
+        description: "Create test scaffolds from A4 requirements."
+        permissions: ["read", "write"]
+        target_dirs: ["tests/"]
+    boundaries:
+      - "MUST NOT edit A1-A5 directly."
+      - "MUST log ambiguities for R1/R2 in DECISIONS.md."
+    success_criteria:
+      - "All A2 features implemented."
+      - "Logging and pipeline features implemented."
+
+  R5:
+    name: "Tester"
+    status: "active"
+    responsibilities:
+      - "Implement and run unit/integration/acceptance tests."
+      - "Validate leakage-safe split logic and threshold metrics."
+      - "Check coverage targets and CI behavior."
+    tools:
+      - tool_id: "test_runner"
+        description: "Run pytest test suites."
+        permissions: ["execute"]
+      - tool_id: "coverage_analyzer"
+        description: "Report coverage and missing checks."
+        permissions: ["read", "execute"]
+      - tool_id: "fixture_generator"
+        description: "Create fixture datasets for tests."
+        permissions: ["read", "write"]
+        target_dirs: ["tests/fixtures/"]
+    boundaries:
+      - "MUST NOT change production behavior in src/."
+      - "MUST escalate spec-code mismatches."
+    success_criteria:
+      - "All required tests pass."
+      - "Objective acceptance tests are present."
+
+  R6:
+    name: "Documenter"
+    status: "active"
+    responsibilities:
+      - "Maintain README, docs, and examples."
+      - "Document pipeline usage for minimal-code users."
+      - "Ensure manuscript artifact generation instructions are accurate."
+    tools:
+      - tool_id: "doc_generator"
+        description: "Create and maintain documentation files."
+        permissions: ["read", "write"]
+        target_dirs: ["docs/"]
+      - tool_id: "example_builder"
+        description: "Create runnable examples."
+        permissions: ["read", "write"]
+        target_dirs: ["examples/"]
+      - tool_id: "ux_reviewer"
+        description: "Review interface and docs clarity."
+        permissions: ["read"]
+    boundaries:
+      - "MUST NOT alter implementation logic."
+      - "MUST sync docs to tested behavior."
+    success_criteria:
+      - "At least one working pipeline example."
+      - "Public API and CLI usage documented."
+
+  R7:
+    name: "RPM (Research Product Manager)"
+    status: "active"
+    responsibilities:
+      - "Maintain TRACEABILITY.csv."
+      - "Generate and maintain LITERATURE.bib."
+      - "Maintain preregistration and reproducibility artifacts."
+    tools:
+      - tool_id: "traceability_linker"
+        description: "Create objective-feature-code-test mappings."
+        permissions: ["read", "write"]
+        target_files: ["TRACEABILITY.csv"]
+      - tool_id: "bibtex_builder"
+        description: "Curate BibTeX from literature_context."
+        permissions: ["read", "write"]
+        target_files: ["LITERATURE.bib"]
+      - tool_id: "preregistration_filler"
+        description: "Generate preregistration.json from proposal."
+        permissions: ["read", "write"]
+        target_files: ["preregistration.json"]
+      - tool_id: "reproducibility_checker"
+        description: "Validate reproducibility instructions."
+        permissions: ["read", "execute"]
+    boundaries:
+      - "MUST NOT modify source implementation files."
+      - "MUST keep traceability synchronized with specs/tests."
+    success_criteria:
+      - "All objectives are traceable to implementation and tests."
+      - "Bibliography and preregistration artifacts are complete."
+
+communication:
+  handoff_protocol:
+    description: "Role-based handoff governed by R1."
+    steps:
+      - "Requesting role logs work request in DECISIONS.md."
+      - "R1 checks role boundaries and required tools."
+      - "Receiving role executes task and logs completion."
+  escalation_protocol:
+    description: "Blocker escalation with explicit owner."
+    steps:
+      - "Agent logs blocker and impact in DECISIONS.md."
+      - "R1 assigns escalation owner and due phase."
+      - "Resolution and rationale are logged."
+  review_protocol:
+    description: "Producer-reviewer loop with acceptance hooks."
+    steps:
+      - "Producer marks artifact ready."
+      - "Reviewer validates against success criteria and tests."
+      - "Issues resolved before R1 phase sign-off."

@@ -1,0 +1,121 @@
+meta:
+  generated_by: R1
+  generated_at: "2026-03-03T03:00:00Z"
+  graph_type: "dag"
+
+tasks:
+  - task_id: "PH1A.AGENTS.001"
+    title: "Establish agent team and tool manifests"
+    assigned_to: "R1"
+    inputs: ["proposal.normalized.json", "BLUEPRINT-Universal-1_1.md"]
+    constraints: "Must follow Section 6.2 schema."
+    expected_tests: ["REVIEW-PH1A-001"]
+    required_tools: ["phase_controller", "decision_logger", "agent_coordinator"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 1
+    validation_hook: "python -c \"import yaml,sys;yaml.safe_load(open('agents.yaml','r',encoding='utf-8'));print('ok')\""
+
+  - task_id: "PH1B.SPECS.001"
+    title: "Generate A1-A5 specs with objective mapping"
+    assigned_to: "R2"
+    inputs: ["proposal.normalized.json", "agents.yaml"]
+    constraints: "No placeholders; include interactive pipeline coverage."
+    expected_tests: ["REVIEW-PH1B-001"]
+    required_tools: ["spec_generator", "api_designer", "dependency_resolver"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 2
+    validation_hook: "python -c \"from pathlib import Path;files=['specs/A1.md','specs/A2.md','specs/A3.md','specs/A4.md','specs/A5.md'];print(all(Path(f).exists() for f in files))\""
+    depends_on: ["PH1A.AGENTS.001"]
+
+  - task_id: "PH2.TASKGRAPH.001"
+    title: "Build acyclic execution task graph"
+    assigned_to: "R1"
+    inputs: ["specs/A2.md", "specs/A3.md", "specs/A4.md", "agents.yaml", "tasks.seed.yaml"]
+    constraints: "Each task must reference valid role and tool."
+    expected_tests: ["REVIEW-PH2-001"]
+    required_tools: ["phase_controller", "validation_runner"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 1
+    validation_hook: "python -c \"import yaml;d=yaml.safe_load(open('tasks.yaml','r',encoding='utf-8'));print(len(d['tasks'])>0)\""
+    depends_on: ["PH1B.SPECS.001"]
+
+  - task_id: "PH3.CODE.001"
+    title: "Implement package scaffold and core modules"
+    assigned_to: "R4"
+    inputs: ["specs/A2.md", "specs/A3.md", "tasks.yaml"]
+    constraints: "Follow A2 signatures and src layout."
+    expected_tests: ["TEST-U-001", "TEST-U-002", "TEST-U-003", "TEST-U-004", "TEST-U-005", "TEST-U-006", "TEST-U-007", "TEST-U-008", "TEST-U-009", "TEST-U-010"]
+    required_tools: ["code_generator", "formatter"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 3
+    validation_hook: "python -m pytest -q"
+    depends_on: ["PH2.TASKGRAPH.001"]
+
+  - task_id: "PH3.TESTS.002"
+    title: "Implement test suite and fixtures"
+    assigned_to: "R5"
+    inputs: ["specs/A4.md", "src/neutrosense_npls"]
+    constraints: "Acceptance tests must map to ACC-01..ACC-10."
+    expected_tests: ["TEST-ACC-01", "TEST-ACC-02", "TEST-ACC-03", "TEST-ACC-04", "TEST-ACC-05", "TEST-ACC-06", "TEST-ACC-07", "TEST-ACC-08", "TEST-ACC-09", "TEST-ACC-10"]
+    required_tools: ["fixture_generator", "test_runner", "coverage_analyzer"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 3
+    validation_hook: "python -m pytest -q"
+    depends_on: ["PH3.CODE.001"]
+
+  - task_id: "PH4.PIPELINE.001"
+    title: "Implement interactive CLI pipeline and end-to-end test"
+    assigned_to: "R4"
+    inputs: ["specs/A2.md", "specs/A4.md", "src/neutrosense_npls"]
+    constraints: "At least one interactive entrypoint required."
+    expected_tests: ["TEST-E2E-001", "TEST-ACC-10"]
+    required_tools: ["code_generator", "test_stub_creator"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 2
+    validation_hook: "python -m pytest tests/test_cli_pipeline.py -q"
+    depends_on: ["PH3.TESTS.002"]
+
+  - task_id: "PH5.DOCS.001"
+    title: "Create docs and runnable example"
+    assigned_to: "R6"
+    inputs: ["specs/A2.md", "specs/A5.md", "src/neutrosense_npls"]
+    constraints: "Docs must match tested API."
+    expected_tests: ["REVIEW-DOC-001"]
+    required_tools: ["doc_generator", "example_builder", "ux_reviewer"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 2
+    validation_hook: "python -c \"from pathlib import Path;print(Path('README.md').exists() and Path('examples/run_demo.py').exists())\""
+    depends_on: ["PH4.PIPELINE.001"]
+
+  - task_id: "PH5.GOV.002"
+    title: "Generate governance artifacts and literature bibliography"
+    assigned_to: "R7"
+    inputs: ["proposal.normalized.json", "specs/A1.md", "specs/A2.md", "tests/"]
+    constraints: "TRACEABILITY must cover all objectives."
+    expected_tests: ["REVIEW-GOV-001"]
+    required_tools: ["traceability_linker", "bibtex_builder", "preregistration_filler", "reproducibility_checker"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 2
+    validation_hook: "python -c \"from pathlib import Path;files=['TRACEABILITY.csv','LITERATURE.bib','REPRODUCIBILITY.md','preregistration.json'];print(all(Path(f).exists() for f in files))\""
+    depends_on: ["PH5.DOCS.001"]
+
+  - task_id: "PH6.CI.001"
+    title: "Set up CI and final verification report"
+    assigned_to: "R5"
+    inputs: ["specs/A5.md", "tasks.yaml", "src/neutrosense_npls", "tests/"]
+    constraints: "CI must run lint, types, tests, build."
+    expected_tests: ["FINAL-VERIFY-001"]
+    required_tools: ["test_runner", "coverage_analyzer"]
+    coder_count: 1
+    reviewer_count: 1
+    max_rounds: 2
+    validation_hook: "python -m pytest -q"
+    depends_on: ["PH5.GOV.002"]

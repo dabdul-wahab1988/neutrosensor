@@ -1,0 +1,42 @@
+tables:
+  - id: T1
+    name: "Table 1 - Data blocks and variables"
+    output: "manuscript/artifacts/tables/table_1_data_blocks_and_variables.csv"
+  - id: T2
+    name: "Table 2 - QC signals to neutrosophic triplets"
+    output: "manuscript/artifacts/tables/table_2_qc_to_triplets.csv"
+  - id: T3
+    name: "Table 3 - Reliability weight definitions and defaults"
+    output: "manuscript/artifacts/tables/table_3_reliability_weights.csv"
+  - id: T4
+    name: "Table 4 - Model variants and what they address"
+    output: "manuscript/artifacts/tables/table_4_model_variants.csv"
+  - id: T5
+    name: "Table 5 - Validation design"
+    output: "manuscript/artifacts/tables/table_5_validation_design.csv"
+  - id: T6
+    name: "Table 6 - Case study results summary template"
+    output: "manuscript/artifacts/tables/table_6_case_study_results.csv"
+
+figures:
+  - id: F1
+    name: "Fig. 1 - End-to-end pipeline schematic"
+    output: "manuscript/artifacts/figures/fig_1_pipeline_schematic.png"
+  - id: F2
+    name: "Fig. 2 - Multi-block spatiotemporal alignment diagram"
+    output: "manuscript/artifacts/figures/fig_2_spatiotemporal_alignment.png"
+  - id: F3
+    name: "Fig. 3 - QC to (T,I,F) to weights mapping"
+    output: "manuscript/artifacts/figures/fig_3_qc_to_tif_weights.png"
+  - id: F4
+    name: "Fig. 4 - Reliability-weighted NIPALS flowchart"
+    output: "manuscript/artifacts/figures/fig_4_weighted_nipals_flowchart.png"
+  - id: F5
+    name: "Fig. 5 - EM-NIPALS loop for PNPLS"
+    output: "manuscript/artifacts/figures/fig_5_em_nipals_loop.png"
+  - id: F6
+    name: "Fig. 6 - Drift monitoring dashboard concept"
+    output: "manuscript/artifacts/figures/fig_6_drift_dashboard.png"
+  - id: F7
+    name: "Fig. 7 - Decision engineering integration diagram"
+    output: "manuscript/artifacts/figures/fig_7_decision_integration.png"
